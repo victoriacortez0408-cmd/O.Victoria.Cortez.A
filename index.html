@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victoria's Pastelería | Dulzura en cada bocado</title>
+    
+    <!-- Tailwind CSS para el diseño rápido y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Swiper CSS para el carrusel de imágenes -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para los íconos (estrellas, whatsapp, etc) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configuración de colores personalizados en Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pastel: {
+                            light: '#F4E8FB', // Fondo muy suave
+                            DEFAULT: '#E0BBE4', // Morado pastel principal
+                            dark: '#957DAD', // Morado oscuro para contrastes y textos
+                        },
+                        crema: '#FFF9F9' // Blanco crema
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos adicionales personalizados */
+        body {
+            background-color: theme('colors.crema');
+        }
+        
+        .swiper-slide {
+            height: 60vh;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .swiper-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(149, 125, 173, 0.8), rgba(0,0,0,0.3));
+        }
+
+        .swiper-button-next, .swiper-button-prev {
+            color: theme('colors.pastel.DEFAULT') !important;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .swiper-pagination-bullet-active {
+            background-color: theme('colors.pastel.DEFAULT') !important;
+        }
+
+        /* Botón flotante de WhatsApp */
+        .float-ws {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+            z-index: 100;
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+        .float-ws:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased">
+
+    <!-- Navegación -->
+    <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="font-serif text-2xl font-bold text-pastel-dark flex items-center gap-2">
+                <i class="fa-solid fa-cake-candles text-pastel"></i> Victoria's
+            </a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#productos" class="text-gray-600 hover:text-pastel-dark transition-colors font-medium">Nuestros Productos</a>
+                <a href="#testimonios" class="text-gray-600 hover:text-pastel-dark transition-colors font-medium">Opiniones</a>
+                <a href="#pedidos" class="text-gray-600 hover:text-pastel-dark transition-colors font-medium">Hacer Pedido</a>
+            </nav>
+            <a href="#pedidos" class="bg-pastel-dark text-white px-5 py-2 rounded-full font-medium hover:bg-opacity-90 transition shadow-md hidden md:block">
+                Pedir Ahora
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section / Slider de Productos -->
+    <section id="productos" class="w-full">
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1499636136210-6f4ee915583e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+                    <div class="swiper-overlay"></div>
+                    <div class="relative z-10 text-center text-white px-4">
+                        <span class="uppercase tracking-widest text-sm font-semibold text-pastel mb-2 block">Crujientes y suaves</span>
+                        <h2 class="text-4xl md:text-6xl font-serif font-bold mb-4 drop-shadow-lg">Galletas Artesanales</h2>
+                        <p class="text-lg md:text-xl max-w-2xl mx-auto drop-shadow-md">Hechas con amor y los mejores ingredientes para acompañar tus tardes.</p>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1519869325930-281384150729?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+                    <div class="swiper-overlay"></div>
+                    <div class="relative z-10 text-center text-white px-4">
+                        <span class="uppercase tracking-widest text-sm font-semibold text-pastel mb-2 block">El equilibrio perfecto</span>
+                        <h2 class="text-4xl md:text-6xl font-serif font-bold mb-4 drop-shadow-lg">Pie de Limón</h2>
+                        <p class="text-lg md:text-xl max-w-2xl mx-auto drop-shadow-md">Base crujiente, crema cítrica y un merengue que se deshace en tu boca.</p>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+                    <div class="swiper-overlay"></div>
+                    <div class="relative z-10 text-center text-white px-4">
+                        <span class="uppercase tracking-widest text-sm font-semibold text-pastel mb-2 block">Clásico irresistible</span>
+                        <h2 class="text-4xl md:text-6xl font-serif font-bold mb-4 drop-shadow-lg">Torta de 3 Leches</h2>
+                        <p class="text-lg md:text-xl max-w-2xl mx-auto drop-shadow-md">Bizcocho esponjoso bañado en nuestra receta secreta de tres leches.</p>
+                    </div>
+                </div>
+                <!-- Slide 4 -->
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+                    <div class="swiper-overlay"></div>
+                    <div class="relative z-10 text-center text-white px-4">
+                        <span class="uppercase tracking-widest text-sm font-semibold text-pastel mb-2 block">Para los amantes del cacao</span>
+                        <h2 class="text-4xl md:text-6xl font-serif font-bold mb-4 drop-shadow-lg">Torta de Chocolate</h2>
+                        <p class="text-lg md:text-xl max-w-2xl mx-auto drop-shadow-md">Húmeda, intensa y cubierta con un ganache de chocolate premium.</p>
+                    </div>
+                </div>
+                <!-- Slide 5 -->
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1621236378699-8597ffc34024?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+                    <div class="swiper-overlay"></div>
+                    <div class="relative z-10 text-center text-white px-4">
+                        <span class="uppercase tracking-widest text-sm font-semibold text-pastel mb-2 block">Ligera como una nube</span>
+                        <h2 class="text-4xl md:text-6xl font-serif font-bold mb-4 drop-shadow-lg">Torta de Merengue</h2>
+                        <p class="text-lg md:text-xl max-w-2xl mx-auto drop-shadow-md">Capas crujientes de merengue intercaladas con crema y frutas frescas.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <!-- Sección de Testimonios -->
+    <section id="testimonios" class="py-20 bg-pastel-light">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-pastel-dark mb-4">Lo que dicen nuestros clientes</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">La satisfacción de quienes prueban nuestros postres es nuestra mayor recompensa. Descubre sus experiencias.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonio 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-pastel hover:shadow-md transition-shadow">
+                    <div class="flex text-yellow-400 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">"Pedí la torta de 3 leches para el cumpleaños de mi mamá y fue un éxito total. Es la mejor que he probado en años. ¡Súper recomendada!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-pastel rounded-full flex items-center justify-center text-white font-bold text-xl">M</div>
+                        <div>
+                            <h4 class="font-bold text-pastel-dark">María García</h4>
+                            <span class="text-xs text-gray-500">Cliente Frecuente</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonio 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-pastel hover:shadow-md transition-shadow">
+                    <div class="flex text-yellow-400 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">"Las galletas son un vicio. Tienen el toque justo de azúcar y la textura es perfecta. Excelente atención al hacer el pedido por WhatsApp."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-pastel rounded-full flex items-center justify-center text-white font-bold text-xl">C</div>
+                        <div>
+                            <h4 class="font-bold text-pastel-dark">Carlos Mendoza</h4>
+                            <span class="text-xs text-gray-500">Amante de las galletas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonio 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-pastel hover:shadow-md transition-shadow">
+                    <div class="flex text-yellow-400 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">"El Pie de Limón de Victoria's es de otro mundo. El merengue es súper alto y la crema de limón tiene ese punto ácido que enamora."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-pastel rounded-full flex items-center justify-center text-white font-bold text-xl">A</div>
+                        <div>
+                            <h4 class="font-bold text-pastel-dark">Andrea Ríos</h4>
+                            <span class="text-xs text-gray-500">Cliente Nueva</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Pedidos -->
+    <section id="pedidos" class="py-20">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col md:flex-row">
+                <!-- Info de contacto -->
+                <div class="bg-pastel-dark text-white p-10 md:w-2/5 flex flex-col justify-center">
+                    <h3 class="font-serif text-3xl font-bold mb-6">Haz tu pedido</h3>
+                    <p class="text-pastel-light mb-8">Completa el formulario y elige cómo deseas enviar tu pedido. ¡Nosotros nos encargamos del resto!</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <i class="fa-brands fa-whatsapp text-2xl text-pastel"></i>
+                            <span>+591 69861898</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <i class="fa-regular fa-envelope text-xl text-pastel"></i>
+                            <span>victoriacortez0408@gmail.com</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <i class="fa-solid fa-location-dot text-xl text-pastel"></i>
+                            <span>Santa Cruz, Bolivia</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario -->
+                <div class="p-10 md:w-3/5">
+                    <form id="orderForm" class="space-y-5">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Nombre Completo</label>
+                            <input type="text" id="nombre" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-pastel focus:border-pastel outline-none transition" placeholder="Ej. Ana Pérez">
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Producto</label>
+                                <select id="producto" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-pastel focus:border-pastel outline-none transition bg-white">
+                                    <option value="Caja de Galletas">Caja de Galletas Artesanales</option>
+                                    <option value="Pie de Limon">Pie de Limón</option>
+                                    <option value="Torta de 3 Leches">Torta de 3 Leches</option>
+                                    <option value="Torta de Chocolate">Torta de Chocolate</option>
+                                    <option value="Torta de Merengue">Torta de Merengue</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Cantidad</label>
+                                <input type="number" id="cantidad" min="1" value="1" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-pastel focus:border-pastel outline-none transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Detalles o comentarios</label>
+                            <textarea id="detalles" rows="3" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-pastel focus:border-pastel outline-none transition" placeholder="Ej. Para el sábado a las 4 PM, poner feliz cumpleaños..."></textarea>
+                        </div>
+
+                        <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Botón WhatsApp -->
+                            <button type="button" onclick="enviarPorWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition shadow-md">
+                                <i class="fa-brands fa-whatsapp text-xl"></i> Pedir por WhatsApp
+                            </button>
+                            
+                            <!-- Botón Correo -->
+                            <button type="button" onclick="enviarPorCorreo()" class="w-full bg-pastel-dark hover:bg-opacity-90 text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition shadow-md">
+                                <i class="fa-regular fa-envelope text-xl"></i> Enviar por Correo
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-8 text-center">
+        <div class="container mx-auto px-6">
+            <h4 class="font-serif text-2xl text-white mb-4">Victoria's Pastelería</h4>
+            <p class="mb-4">Horneando momentos felices desde 2024.</p>
+            <div class="flex justify-center space-x-4 mb-6">
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-pastel transition text-white"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-pastel transition text-white"><i class="fa-brands fa-facebook-f"></i></a>
+            </div>
+            <p class="text-sm text-gray-500">&copy; 2024 Victoria's Pastelería. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Botón flotante WhatsApp -->
+    <a href="https://wa.me/59169861898" target="_blank" class="float-ws" title="¡Escríbenos por WhatsApp!">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // Inicializar el carrusel (Swiper)
+        const swiper = new Swiper(".mySwiper", {
+            spaceBetween: 0,
+            centeredSlides: true,
+            loop: true,
+            effect: "fade",
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+        });
+
+        // Lógica para enviar pedidos por WhatsApp
+        function enviarPorWhatsApp() {
+            const nombre = document.getElementById('nombre').value;
+            if(!nombre) { alert("Por favor, ingresa tu nombre"); return; }
+            
+            const producto = document.getElementById('producto').value;
+            const cantidad = document.getElementById('cantidad').value;
+            const detalles = document.getElementById('detalles').value;
+            
+            const numero = "59169861898";
+            let mensaje = `Hola Victoria! 🍰 Mi nombre es *${nombre}* y me gustaría hacer un pedido:%0A%0A`;
+            mensaje += `🛒 *Producto:* ${producto}%0A`;
+            mensaje += `🔢 *Cantidad:* ${cantidad}%0A`;
+            if(detalles) mensaje += `📝 *Detalles:* ${detalles}%0A`;
+            mensaje += `%0A¡Quedo atento/a para confirmar el pago y la entrega!`;
+
+            window.open(`https://wa.me/${numero}?text=${mensaje}`, '_blank');
+        }
+
+        // Lógica para enviar pedidos por Correo Electrónico
+        function enviarPorCorreo() {
+            const nombre = document.getElementById('nombre').value;
+            if(!nombre) { alert("Por favor, ingresa tu nombre"); return; }
+
+            const producto = document.getElementById('producto').value;
+            const cantidad = document.getElementById('cantidad').value;
+            const detalles = document.getElementById('detalles').value;
+            
+            const email = "victoriacortez0408@gmail.com";
+            const asunto = `Nuevo Pedido de ${nombre} - ${producto}`;
+            
+            let cuerpo = `Hola Victoria,%0D%0A%0D%0ATienes un nuevo pedido de ${nombre}:%0D%0A%0D%0A`;
+            cuerpo += `- Producto: ${producto}%0D%0A`;
+            cuerpo += `- Cantidad: ${cantidad}%0D%0A`;
+            if(detalles) cuerpo += `- Detalles adicionales: ${detalles}%0D%0A`;
+            cuerpo += `%0D%0APor favor contáctame para coordinar.`;
+
+            window.location.href = `mailto:${email}?subject=${asunto}&body=${cuerpo}`;
+        }
+    </script>
+</body>
+</html>
